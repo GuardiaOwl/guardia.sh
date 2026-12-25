@@ -90,18 +90,21 @@
 <div class="privacy-content">
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: April 2026</p>
+<p class="updated">Last updated: December 2026</p>
 
 <h2>What we collect</h2>
 <p>Guardia stores your address tags, categories, notes, and blocked tokens <b>locally in your browser</b> using Chrome Storage.</p>
-<p>When you log in with Telegram, your wallet tags are <b>synced to our server</b> so your data persists across browsers and devices. Local data always takes priority in case of conflicts.</p>
+<p>When you log in with Telegram, your wallet tags are <b>synced to our server</b> so your data persists across browsers and devices. If the same tag was edited in two places, the most recent edit wins.</p>
 <p>If you enable Telegram monitoring for specific addresses, we store those addresses and your Telegram chat ID on our server solely to deliver real-time transaction notifications.</p>
 
 <h2>What we don't collect</h2>
-<p>We do not collect browsing history, page content, private keys, seed phrases, passwords, or any financial data. Guardia has no access to your funds — it only reads publicly available data displayed on block explorer pages. We do not use analytics, tracking pixels, or any form of user behavior monitoring.</p>
+<p>We do not collect browsing history, page content, private keys, seed phrases, passwords, or any financial data. Guardia has no access to your funds — it only reads what is displayed on the pages it works on: block explorer pages and, for X-Guard, posts on X. Nothing read from a page is sent anywhere. We do not use analytics, tracking pixels, or any form of user behavior monitoring.</p>
 
 <h2>Shield (threat detection)</h2>
 <p>Shield analysis runs entirely in your browser. Transaction data is analyzed locally using pattern matching — nothing is sent to external servers. No transaction history or page content leaves your device. The token blacklist (tokens you manually block) is also stored locally.</p>
+
+<h2>X-Guard (scam posts on X)</h2>
+<p>X-Guard runs on x.com and twitter.com. It reads the posts shown on the page (text, links, account names) to recognise posts that lead to fake claim, vote or airdrop pages, and hides them. The analysis runs entirely in your browser: no post, account name or browsing activity leaves your device. The accounts you block and the number of hidden posts are stored locally. X-Guard can be switched off in Settings.</p>
 
 <h2>Telegram integration</h2>
 <p>When you enable monitoring for an address, we store that address and your Telegram chat ID on our server to send notifications. Monitoring is available on 9 EVM chains (Ethereum, BSC, Polygon, Arbitrum, Base, Optimism, Avalanche, Hyperliquid, Robinhood Chain). You can disable monitoring or delete your account at any time — all associated server-side data is removed immediately.</p>
@@ -113,18 +116,19 @@
 <p>You can export all your data (tags, categories, notes) as CSV or JSON at any time from the extension Settings. To delete all data — both local and server-side — use the <b>"Delete all data &amp; logout"</b> button in Settings. This permanently removes all wallet tags, blocked tokens, monitoring subscriptions, and your account from our server. Alternatively, uninstalling the extension clears all local Chrome storage automatically.</p>
 
 <h2>Third parties</h2>
-<p>We do not sell, share, or transfer your data to any third parties. We use Google Fonts for typography on our website. The extension itself makes no third-party requests beyond the Guardia API (for authentication, wallet sync, and monitoring features).</p>
+<p>We do not sell, share, or transfer your data to any third parties. On our website we use Google Fonts for typography, and the login page loads Telegram's login widget. The extension itself makes no third-party requests beyond the Guardia API (for authentication, wallet sync, monitoring features, and a public list of genuine token contracts, which is downloaded once an hour without any user data).</p>
 
 <h2>Permissions</h2>
 <p>Guardia requests minimal Chrome permissions:</p>
 <p><code>storage</code> — save your tags, settings, and blocked tokens locally<br>
 <code>activeTab</code> — read the current block explorer page to detect which address you are viewing<br>
 <code>tabs</code> — communicate between the popup and content scripts for real-time Shield updates and wallet sync<br>
-<code>clipboardRead</code> — clipboard protection against copied poisonous addresses</p>
+<code>clipboardRead</code> — clipboard protection against copied poisonous addresses<br>
+<code>alarms</code> — periodic sync of your tags when you are logged in, and an hourly refresh of the public token list</p>
 <p><b>Host permissions:</b><br>
 <code>api.guardia.sh</code> — API requests for authentication, wallet sync, and Telegram monitoring<br>
 <code>guardia.sh</code> — Telegram Login Widget authentication flow</p>
-<p>Content scripts only run on supported block explorer domains (Etherscan, BscScan, PolygonScan, and 16 others) and on guardia.sh for Telegram authentication.</p>
+<p>Content scripts only run on supported block explorer domains (23 explorers), on x.com / twitter.com for X-Guard, and on guardia.sh for Telegram authentication.</p>
 
 <h2>Disclaimer &amp; Limitation of Liability</h2>
 
