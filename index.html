@@ -215,6 +215,7 @@ h1 .gradient {
 
 .step {
   flex: 1;
+  min-width: 0; /* a long code line scrolls inside its box and does not push the third step off the screen */
   padding: 36px 28px;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -364,6 +365,14 @@ h1 .gradient {
   .hero-visual { display: none; }
   nav .links { display: none; }
 }
+/* A phone: buttons stand one under another, full width, with their text on one line */
+@media (max-width: 520px) {
+  .hero-actions, .cta-buttons { flex-direction: column; align-items: stretch; }
+  .hero-actions a, .cta-buttons a { text-align: center; justify-content: center; white-space: nowrap; }
+  .cta { padding: 72px 0; }
+  .cta-box { padding: 48px 22px; }
+  .cta-box h2 { font-size: 32px; }
+}
 </style>
 </head>
 <body>
@@ -461,7 +470,7 @@ h1 .gradient {
       <div class="feature-card">
         <div class="feature-icon fi-pink">&#127912;</div>
         <h3>Visual Badges</h3>
-        <p>Tagged addresses get color-coded gradient badges by category. My Wallets in green, Exchanges in orange, Suspicious in red — recognizable at a glance.</p>
+        <p>Tagged addresses get color-coded gradient badges by category. My Wallets in green, Exchanges in orange, Contacts in indigo — recognizable at a glance.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon fi-blue">&#127907;</div>
@@ -585,7 +594,11 @@ h1 .gradient {
 <!-- PRICING -->
 <section class="features" id="pricing" style="padding-top:60px;">
   <style>
-    .price-card { text-align: center; }
+    /* The three cards share their rows (subgrid): the tier, the price, each
+       line of the list and the button stand on one line across the cards,
+       whatever wraps. The badge sits on the card's edge and takes no room. */
+    .price-card { text-align: center; overflow: visible; }
+    .price-card::before { display: none; }
     .price-card .tier { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
     .price-card .amount { font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 4px; }
     .price-card .amount span { font-size: 14px; font-weight: 500; color: var(--text-dim); }
@@ -595,7 +608,12 @@ h1 .gradient {
     .price-card li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
     .price-card li b { color: var(--text); font-weight: 600; }
     .price-card.featured { border-color: rgba(0, 229, 160, 0.35); }
-    .price-card .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+    .price-card .badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 4px 14px; }
+    @supports (grid-template-rows: subgrid) {
+      .price-card { display: grid; grid-template-rows: subgrid; grid-row: span 8; row-gap: 0; }
+      .price-card ul { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+      .price-card > a { justify-self: center; align-self: center; }
+    }
     .pricing-note { text-align: center; font-size: 13px; color: var(--text-dim); margin-top: 22px; }
   </style>
   <div class="container">
@@ -617,7 +635,7 @@ h1 .gradient {
         <a class="btn-outline" href="https://chromewebstore.google.com/detail/guardia/fbgchaielfdbgidnfijcihanjhjgjhkl" target="_blank" style="display:inline-block;text-decoration:none;">Install — it's free</a>
       </div>
       <div class="feature-card price-card featured">
-        <div class="badge">Most popular</div>
+        <div class="badge">Recommended</div>
         <div class="tier" style="color:var(--accent)">Basic</div>
         <div class="amount">$9.99<span> / mo</span></div>
         <div class="per">or $95.90 / year (−20%)</div>

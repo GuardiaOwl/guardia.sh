@@ -117,6 +117,14 @@
   color: #06060f;
 }
 .tier-period { font-size: 13px; color: var(--text-dim); margin-top: 2px; min-height: 18px; }
+/* The cards share their rows (subgrid): name, price, the line under it, each
+   line of the list and the button stand on one line across the cards,
+   whatever wraps */
+@supports (grid-template-rows: subgrid) {
+  .tier-card { display: grid; grid-template-rows: subgrid; grid-row: span 8; row-gap: 0; }
+  .tier-feats { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+  .tier-cta { align-self: end; }
+}
 .upgrade-hint {
   margin-top: 18px;
   padding: 12px 18px;
