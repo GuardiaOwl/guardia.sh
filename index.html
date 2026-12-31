@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guardia — Your On-Chain Guardian</title>
+<meta name="description" content="Name any address once and see it on 27 block explorers. Shield hides address-poisoning transactions, and a Telegram bot alerts you when your wallets move. Free Chrome extension.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guardia">
+<meta property="og:url" content="https://guardia.sh/">
+<meta property="og:title" content="Guardia — know every address">
+<meta property="og:description" content="Tags on 27 block explorers, protection from address poisoning, Telegram alerts for your wallets. Free Chrome extension.">
+<meta property="og:image" content="https://guardia.sh/icons/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guardia — know every address">
+<meta name="twitter:description" content="Tags on 27 block explorers, protection from address poisoning, Telegram alerts for your wallets. Free Chrome extension.">
+<meta name="twitter:image" content="https://guardia.sh/icons/og-card.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
 <link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128.png">
@@ -315,9 +328,7 @@ h1 .gradient {
   align-self: flex-start;
   border-bottom-left-radius: 4px;
 }
-.tg-msg .tg-addr { color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
-.tg-msg .tg-amount { color: var(--accent3); font-weight: 700; }
-.tg-msg .tg-chain { color: var(--accent2); }
+.tg-msg .tg-link { color: #6ab3f3; }
 .tg-msg .tg-time { display: block; text-align: right; font-size: 10px; color: var(--text-dim); margin-top: 4px; }
 
 @keyframes msgAppear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -363,7 +374,9 @@ h1 .gradient {
   .steps { flex-direction: column; }
   .tg-grid { grid-template-columns: 1fr; }
   .hero-visual { display: none; }
-  nav .links { display: none; }
+  /* a narrow screen keeps Telegram and Pricing; until then the menu vanished whole */
+  nav .links a:not(.nav-keep) { display: none; }
+  nav .links { gap: 18px; }
 }
 /* A phone: buttons stand one under another, full width, with their text on one line */
 @media (max-width: 520px) {
@@ -391,8 +404,8 @@ h1 .gradient {
     <div class="links">
       <a href="#features">Features</a>
       <a href="#how">How It Works</a>
-      <a href="#telegram">Telegram</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#telegram" class="nav-keep">Telegram</a>
+      <a href="#pricing" class="nav-keep">Pricing</a>
       <a class="btn-chrome" href="https://chromewebstore.google.com/detail/guardia/fbgchaielfdbgidnfijcihanjhjgjhkl" target="_blank">Install Extension</a>
     </div>
   </div>
@@ -502,10 +515,10 @@ h1 .gradient {
       <div class="step">
         <div class="step-num">1</div>
         <h3>The attack</h3>
-        <p>A scammer sends a $0 transaction from an address that looks almost identical to yours. It shows up in your history — bait for your next copy-paste.</p>
+        <p>A scammer sends you a $0 transaction from an address that looks almost identical to one you often send to. It shows up in your history — bait for your next copy-paste.</p>
         <div class="step-code">
           <span style="color:#ef4444">0xd8dA...96045</span> <span class="dim">// scammer (lookalike)</span><br>
-          <span style="color:var(--accent)">0xd8dA...96045</span> <span class="dim">// you (real)</span>
+          <span style="color:var(--accent)">0xd8dA...96045</span> <span class="dim">// your real counterparty</span>
         </div>
       </div>
       <div class="step">
@@ -545,18 +558,18 @@ h1 .gradient {
         </div>
         <div class="tg-messages">
           <div class="tg-msg bot">
-            &#128176; <b>Vitalik</b> received <span class="tg-amount">50,000 USDC</span> on <span class="tg-chain">Ethereum</span><br>
-            <span class="tg-addr">from 0x28C6...9e21</span>
+            <span class="tg-link">Binance 14</span> -> <span class="tg-link">Cold wallet</span> 50,000 <span class="tg-link">USDC</span><br>
+            <span class="tg-link">Tx &#9989;</span>
             <span class="tg-time">14:32</span>
           </div>
           <div class="tg-msg bot">
-            &#128260; <b>My Wallet</b> swapped <span class="tg-amount">2.5 ETH</span> &#8594; <span class="tg-amount">4,800 USDC</span> on <span class="tg-chain">Arbitrum</span><br>
-            <span class="tg-addr">via 1inch Router</span>
+            <span class="tg-link">Trading wallet</span> sold 2.5 <span class="tg-link">ETH</span> for 4,800 <span class="tg-link">USDC</span> on <span class="tg-link">1inch</span><br>
+            <span class="tg-link">&#128153;Tx &#9989;</span>
             <span class="tg-time">14:35</span>
           </div>
           <div class="tg-msg bot">
-            &#9888;&#65039; <b>Whale Alert</b> moved <span class="tg-amount">1,000,000 USDT</span> on <span class="tg-chain">BSC</span><br>
-            <span class="tg-addr">to Binance Hot Wallet</span>
+            <span class="tg-link">Whale 12</span> bridged 1,000,000 <span class="tg-link">USDT</span> to Arbitrum<br>
+            <span class="tg-link">&#128993;Tx &#9989;</span>
             <span class="tg-time">14:41</span>
           </div>
         </div>
