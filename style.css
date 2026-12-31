@@ -123,6 +123,39 @@ nav .links a:hover { color: var(--accent); }
 }
 .btn-chrome:hover { background: #00ffb3; transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-dim); }
 
+/* ============ "NEED MORE THAN PREMIUM?" (under the plans, front page and /upgrade) ============ */
+.pricing-more {
+  margin-top: 20px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px dashed rgba(99, 102, 241, 0.45);
+  border-radius: var(--radius);
+  text-align: left;
+}
+.pricing-more .txt { flex: 1; min-width: 0; }
+.pricing-more b { display: block; font-size: 17px; color: var(--text); margin-bottom: 2px; }
+.pricing-more span { font-size: 14px; color: var(--text-mid); }
+.pricing-more .more-link {
+  flex: none;
+  white-space: nowrap;
+  padding: 11px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.pricing-more .more-link:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 700px) {
+  .pricing-more { flex-direction: column; align-items: stretch; text-align: center; }
+  .pricing-more .more-link { text-align: center; }
+}
+
 /* ============ FOOTER ============ */
 footer {
   padding: 40px 0;
